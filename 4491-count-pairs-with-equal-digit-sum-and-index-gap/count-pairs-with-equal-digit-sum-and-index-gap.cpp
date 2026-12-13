@@ -36,7 +36,6 @@ public:
             int m=temp.size();
             for(int i=0;i<m-1;i++){
                 int idx=serachidx(temp,temp[i]+d);
-                cout<<idx<<" ";
                 if(idx<m) ans+=m-idx;
             }
         }

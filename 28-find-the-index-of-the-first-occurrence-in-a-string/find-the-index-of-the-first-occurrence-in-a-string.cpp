@@ -1,29 +1,36 @@
 class Solution {
 public:
-    int strStr(string haystack, string needle) {
-        int n=haystack.size();
-        int m=needle.size();
-        if(m>n) return -1;
+    vector<int> computeLPS(string s){
+        int m=s.size();
         vector<int> lps(m);
         lps[0]=0;
         int len=0;
-        int i=1;
-        while(i<m){
-            if(needle[i]==needle[len]){
+        int j=1;
+        while(j<m){
+            if(s[j]==s[len]){
                 len++;
-                lps[i]=len;
-                i++;
+                lps[j]=len;
+                j++;
             }
             else{
                 if(len!=0) len=lps[len-1];
                 else{
-                    lps[i]=0;
-                    i++;
+                    lps[j]=0;
+                    j++;
                 }
             }
         }
+        return lps;  
+    }    
+        
 
-        i=0;
+    int strStr(string haystack, string needle) {
+        int n=haystack.size();
+        int m=needle.size();
+        if(m>n) return -1;
+        vector<int> lps=computeLPS(needle);
+
+        int i=0;
         int j=0;
         while(i<n){
             if(haystack[i]==needle[j]){
